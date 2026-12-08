@@ -1,0 +1,28 @@
+[package]
+name = "icl"
+version = "2.1.0"
+edition = "2024"
+description = "iCloud CalDAV CLI — full CRUD calendar management"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/auroraflux-jhkim/icl"
+keywords = ["icloud", "caldav", "calendar", "cli", "icalendar"]
+categories = ["command-line-utilities", "date-and-time"]
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+iana-time-zone = "0.1"
+quick-xml = "0.37"
+reqwest = { version = "0.12", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+lto = "thin"
+strip = true
