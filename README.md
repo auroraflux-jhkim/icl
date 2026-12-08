@@ -23,7 +23,7 @@ On macOS, EventKit requires interactive privacy permission prompts that break in
 
 ## Install
 
-Requires Rust 1.89+ (2024 edition).
+Requires Rust 1.92+ (2024 edition).
 
 ```bash
 cargo install --path .
@@ -131,6 +131,17 @@ cargo clippy --all-targets -- -D warnings
 cargo build
 cargo test
 ```
+
+### Architecture
+
+- `src/lib.rs` — public library root re-exporting typed domain, CalDAV, iCalendar, error, and output modules
+- `src/main.rs` — CLI entry point, tracing setup, and command dispatch
+- `src/cli.rs` — `clap` CLI subcommands, flags, and environment variable bindings
+- `src/error.rs` — structured `thiserror` error types (`Error`, `Result`)
+- `src/model.rs` — validated domain types (`EventUid`, `CalendarName`, `IanaTimeZone`, `RRule`, `AlarmReminder`, `DateRange`, `EventSchedule`, `Event`, `CalendarInfo`, and CRUD builders)
+- `src/caldav/` — async CalDAV transport with bounded response reads, discovery, concurrent event queries, CRUD (`mod.rs`), credential loading with 1Password CLI timeout/cancellation (`auth.rs`), and streaming WebDAV XML parsing (`xml.rs`)
+- `src/ical.rs` — RFC 5545 iCalendar generation, parsing, line folding/unfolding, and datetime normalization
+- `src/output.rs` — zero-intermediate-allocation JSON and human-readable text formatters
 
 ## Trademarks
 
